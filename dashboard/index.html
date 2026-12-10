@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar: pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <p class="eyebrow">Token launch radar &middot; snapshot 2026-11-14</p>
+  <h1>Which protocol&rsquo;s token would be worth the most?</h1>
+  <p class="lede">Every protocol DefiLlama tracks that records no token yet, ranked by an
+  implied value calibrated on the tokens that already trade. Click any row for
+  the model&rsquo;s working and a farm plan with costs and times.</p>
+  <div class="stats" id="stats" aria-label="Board statistics"></div>
+</header>
+
+<nav class="tabs" aria-label="Views">
+  <button type="button" id="tab-board" class="tab on" data-tab="board">Pre-token board</button>
+  <button type="button" id="tab-live" class="tab" data-tab="live">Live tokens &middot; already trading</button>
+</nav>
+
+<section class="controls" aria-label="Filters">
+  <label>Search <input id="q" type="search" placeholder="Name or slug&hellip;" autocomplete="off"></label>
+  <label>Category <select id="cat"><option value="all">All categories</option></select></label>
+  <label>Chain <select id="chain"><option value="all">All chains</option></select></label>
+  <label>Sort <select id="sort">
+    <option value="implied">Implied value</option>
+    <option value="tvl">TVL</option>
+    <option value="growth">7-day growth</option>
+    <option value="age">Age, oldest first</option>
+  </select></label>
+  <label class="check"><input id="watch" type="checkbox"> Watchlist only</label>
+  <p class="count" id="count" aria-live="polite"></p>
+</section>
+
+<main>
+  <div class="tablewrap">
+    <table id="board">
+      <thead><tr>
+        <th data-sort="rank">#</th>
+        <th data-sort="name">Protocol</th>
+        <th data-sort="category">Category</th>
+        <th>Chains</th>
+        <th data-sort="tvl" class="num">TVL</th>
+        <th data-sort="growth" class="num">7d</th>
+        <th data-sort="age" class="num">Age</th>
+        <th data-sort="implied" class="num">Implied value</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <p class="hint" id="hint"></p>
+  <section id="detail" class="detail" aria-label="Protocol detail" hidden></section>
+</main>
+
+<section class="method" aria-label="How the value is worked out">
+  <h2>How the value is worked out</h2>
+  <p>Implied value = category multiple &times; TVL &times; size &times; growth &times;
+  maturity &times; breadth. The <strong>category multiple</strong> is the median
+  market-cap-per-TVL of the protocols in that category whose token already
+  trades (at least 3 comparables, otherwise the global median of
+  <span id="global-mult">&hellip;</span>); it is
+  clamped to 0.05&ndash;1.50. <strong>Size</strong> damps very large TVLs
+  (TVL/1B)<sup>&minus;0.08</sup>, clamped to 0.75&ndash;1.25.
+  <strong>Growth</strong> is the 7-day TVL change clamped to &minus;50&hellip;+100%,
+  weighted 0.40. <strong>Maturity</strong> rises from 0.70 to 1.00 over three
+  years tracked with no token; an unknown listing date counts as one year.
+  <strong>Breadth</strong> adds 0.02 per extra chain, up to 1.20. No protocol
+  name is ever special-cased: the same arithmetic scores every row. The board
+  ranks only protocols that can still launch a token of their own: a wrapped,
+  staked or bridged product of a token that already trades is not ranked,
+  whatever its TVL.</p>
+  <h3>Comparables by category</h3>
+  <table id="comps" class="comps">
+    <thead><tr><th>Category</th><th class="num">Trading protocols</th><th class="num">Median mcap / TVL</th></tr></thead>
+    <tbody id="comps-rows"></tbody>
+  </table>
+  <p class="caveat">A protocol &ldquo;records no token&rdquo; in the snapshot; that is not
+  proof it has none. An implied value is this entry&rsquo;s claim from the
+  snapshot&rsquo;s own figures, never a prediction that a token will launch, or
+  when, or at what price. Farm plans are generic steps, not financial advice.
+  Never pay anyone to claim for you.</p>
+</section>
+
+<footer>
+  <p>Data: DefiLlama protocols endpoint, fetched 2026-11-14 &middot; snapshot
+  as-of <span id="asof"></span> &middot; watchlist floor $50,000,000 &middot;
+  model radar-2 &middot; page renders with no network.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
